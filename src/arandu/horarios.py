@@ -1,19 +1,21 @@
-# una Franja (día, inicio y fin) y la función chocan(a, b),
-#que devuelve True si las dos franjas comparten día y sus intervalos se solapan;
+"""R5 · Choque de horarios (reglas del dominio de Arandu)."""
+
 from dataclasses import dataclass
 from datetime import time
 
 
-@dataclass
+@dataclass(frozen=True)
 class Franja:
-    dia: int
+    """Una franja horaria de una comisión: un día de la semana y un intervalo."""
+
+    dia: int  # 1 = lunes ... 6 = sábado
     inicio: time
     fin: time
 
 
-#as: 19-21
-#b:20-22:30
 def chocan(a: Franja, b: Franja) -> bool:
-    if a.dia != b.dia:
-        return False
-    return a.inicio < b.fin and b.inicio < a.fin
+    """Dos franjas chocan si comparten día y sus intervalos se solapan.
+
+    El contacto exacto (una termina 21:00, la otra empieza 21:00) no es choque.
+    """
+    return a.dia == b.dia and a.inicio < b.fin and b.inicio < a.fin
