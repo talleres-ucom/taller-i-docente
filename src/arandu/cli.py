@@ -5,8 +5,8 @@ from datetime import datetime, time
 from pathlib import Path
 
 from arandu.baja import baja_aceptada
-from arandu.cupo import hay_cupo
 from arandu.correlativas import habilitada
+from arandu.cupo import hay_cupo
 from arandu.horarios import Franja, chocan
 from arandu.unicidad import ya_cursa
 from arandu.ventana import admite_otra, en_ventana
